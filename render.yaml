@@ -1,0 +1,21 @@
+services:
+  - type: worker
+    name: rikz-bot
+    runtime: docker
+    region: frankfurt
+    plan: standard          # Chromium прожорлив: на starter (512 МБ) ставьте MAX_BROWSERS=1
+    disk:
+      name: data            # тут лежит SQLite с пользователями; без диска всё пропадёт при деплое
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
+      - key: MAX_BROWSERS
+        value: "2"
+      - key: MAX_USERS
+        value: "30"
